@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: starling-ex-demo
+  labels:
+    app.kubernetes.io/part-of: starling-ex
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: starling-ex
+  namespace: starling-ex-demo
+  labels:
+    app: starling-ex
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: starling-ex
+  template:
+    metadata:
+      labels:
+        app: starling-ex
+    spec:
+      containers:
+        - name: starling-ex
+          image: python:3.12-slim
+          command: ["python3", "/app/server.py"]
+          env:
+            - name: MCP_RESOURCE_URI
+              value: "https://starling-ex.warble.internal/mcp"
+            - name: MCP_AUTH_SERVER
+              value: "https://auth.warble.internal"
+            - name: POLICY_BUNDLE_REVISION
+              value: "2026-11-27.1"
+            - name: PORT
+              value: "8080"
+          ports:
+            - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          volumeMounts:
+            - name: app-code
+              mountPath: /app
+      volumes:
+        - name: app-code
+          configMap:
+            name: starling-ex-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: starling-ex
+  namespace: starling-ex-demo
+  labels:
+    app: starling-ex
+spec:
+  type: ClusterIP
+  selector:
+    app: starling-ex
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
