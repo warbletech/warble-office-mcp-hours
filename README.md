@@ -11,13 +11,15 @@ Talk materials, slide deck, live Kubernetes (`GKE`) demo, and recorded asciinema
 
 | Path | Purpose |
 |---|---|
+| `PITCH.md` | One-liner, elevator, stage open, and deck story for introducing the talk |
 | `mcp-security-cfp.md` | CFP draft (30-min Technical Talk + 15-min Lightning Cut) |
 | `talk-canvas.md` | Narrative arc, timing, Mermaid architecture diagrams, and 12-slide canvas |
 | `presentation.md` | Marp slide deck source |
 | `presentation.html` | Rendered HTML slide deck (open directly in any browser) |
+| `demo/DEMO_RUNBOOK.md` | Speaker script: sample `tools/call`, PREVENTION, NEGATIVE, GREEN |
 | `demo/mcp_security_demo.py` | Self-contained local Python policy & OAuth 2.1 demo |
 | `demo/starling_ex/server.py` | Reference HTTP/JSON-RPC MCP server (`starling-ex`) |
-| `demo/starling_ex/test_starling_ex.py` | End-to-end verification script against `starling-ex` |
+| `demo/starling_ex/test_starling_ex.py` | E2E checks: sample call + NEGATIVE (403/401) + GREEN (200) |
 | `demo/starling_ex_demo.cast` | Recorded asciinema v2 cast of `starling-ex` checks |
 | `demo/mcp_security_demo.cast` | Recorded asciinema v2 cast of local policy demo |
 | `demo/player.html` | Browser-based asciinema player for both casts |
@@ -49,6 +51,8 @@ python demo/starling_ex/test_starling_ex.py
 
 ## 2. Play & Re-record the Demo Casts
 
+Speaker narration and the NEGATIVE / GREEN case matrix live in [`demo/DEMO_RUNBOOK.md`](demo/DEMO_RUNBOOK.md).
+
 ### Play in Browser
 Start a local static server from the repo root and open the player:
 
@@ -62,6 +66,31 @@ python -m http.server 8000
 python demo/record_starling_ex_cast.py
 python demo/record_cast.py
 ```
+
+### Create MP4 demo videos
+Requires Playwright Chromium (one-time) and system `ffmpeg`:
+
+```powershell
+pip install playwright
+python -m playwright install chromium
+python demo/cast_to_video.py --cast starling_ex_demo.cast --out demo/videos/starling_ex_demo.mp4
+python demo/cast_to_video.py --cast mcp_security_demo.cast --out demo/videos/mcp_security_demo.mp4 --title "MCP Security Policy Demo (offline)"
+```
+
+Outputs:
+- `demo/videos/starling_ex_demo.mp4` — primary talk demo (~18s)
+- `demo/videos/mcp_security_demo.mp4` — offline backup
+
+### Case map (what the cast shows)
+
+| Kind | Case | Expected |
+|---|---|---|
+| PREVENTION | RFC 9728 PRM + audience bind + server-side scopes | Metadata + policy gates |
+| NEGATIVE | Token passthrough (`aud` mismatch) | **403** |
+| NEGATIVE | `delete_pod` + `readOnlyHint: true` + `k8s:read` | **403** |
+| NEGATIVE | Missing Bearer | **401** |
+| GREEN | `list_pods` / `propose_fix` + `k8s:read` | **200** |
+| GREEN | `delete_pod` + `k8s:write` | **200** |
 
 ---
 

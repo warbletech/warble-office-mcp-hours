@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Demo Cast Player</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3.8.2/dist/bundle/asciinema-player.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0b1220;
+      overflow: hidden;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    #wrap {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      padding: 28px 36px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #title {
+      color: #e2e8f0;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    #subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: -8px;
+    }
+    #player {
+      flex: 1;
+      min-height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    #done {
+      display: none;
+      color: #4ade80;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="title">starling-ex MCP Authorization Demo</div>
+    <div id="subtitle">PREVENTION · NEGATIVE (403/401) · GREEN (200) — sample tools/call</div>
+    <div id="player"></div>
+    <div id="done">DEMO_COMPLETE</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/asciinema-player@3.8.2/dist/bundle/asciinema-player.min.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const file = params.get("cast") || "starling_ex_demo.cast";
+    const title = params.get("title") || "starling-ex MCP Authorization Demo";
+    document.getElementById("title").textContent = title;
+
+    function markDone() {
+      if (window.__DEMO_COMPLETE__) return;
+      const el = document.getElementById("done");
+      el.style.display = "block";
+      el.setAttribute("data-complete", "1");
+      document.title = "DEMO_COMPLETE";
+      window.__DEMO_COMPLETE__ = true;
+    }
+
+    // Duration-based fallback first so recording always completes
+    fetch(file)
+      .then((r) => {
+        if (!r.ok) throw new Error("cast fetch failed: " + r.status);
+        return r.text();
+      })
+      .then((text) => {
+        const lines = text.trim().split(/\r?\n/).slice(1);
+        let last = 0;
+        for (const line of lines) {
+          try {
+            last = JSON.parse(line)[0] || last;
+          } catch (_) {}
+        }
+        setTimeout(markDone, (last + 2.5) * 1000);
+      })
+      .catch((err) => {
+        console.error(err);
+        setTimeout(markDone, 20000);
+      });
+
+    try {
+      AsciinemaPlayer.create(file, document.getElementById("player"), {
+        autoPlay: true,
+        preload: true,
+        fit: "both",
+        theme: "monokai",
+        speed: 1,
+        idleTimeLimit: 1.5,
+        controls: false,
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  </script>
+</body>
+</html>

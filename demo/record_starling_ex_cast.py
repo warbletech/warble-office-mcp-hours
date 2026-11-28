@@ -59,9 +59,10 @@ def main() -> None:
 
     for line in proc.stdout.splitlines():
         events.append([round(t, 3), "o", line + "\r\n"])
-        t += 0.15 if line.strip().startswith(("1.", "2.", "3.", "4.", "5.")) else 0.06
-        if "PASS" in line:
-            t += 0.3
+        slow = line.startswith("=") or line.strip().startswith(("PREVENTION", "NEGATIVE", "GREEN", "SAMPLE", "SUMMARY"))
+        t += 0.18 if slow else 0.05
+        if "PASS" in line or "Prevention:" in line:
+            t += 0.28
 
     events.append([round(t + 0.3, 3), "o", prompt])
 

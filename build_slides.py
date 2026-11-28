@@ -527,22 +527,22 @@ def main() -> None:
       <div class="bullets">
         <div class="bullet-row">
           <div class="num">01</div>
-          <div class="txt"><strong>Discovery:</strong> <code>GET /.well-known/oauth-protected-resource</code> <span>returns RFC 9728 metadata.</span></div>
+          <div class="txt"><strong>PREVENTION:</strong> <span>RFC 9728 discovery + RFC 8707 <code>aud</code> bind + server-side scopes (hints ignored).</span></div>
         </div>
         <div class="bullet-row">
           <div class="num">02</div>
-          <div class="txt"><strong>Passthrough Rejected (403):</strong> <span>Upstream token with mismatched <code>aud</code> is denied.</span></div>
+          <div class="txt"><strong>NEGATIVE (403/401):</strong> <span>Token passthrough, <code>readOnlyHint</code> trap on <code>delete_pod</code>, missing Bearer.</span></div>
         </div>
         <div class="bullet-row">
           <div class="num">03</div>
-          <div class="txt"><strong>Hint Ignored (403):</strong> <code>delete_pod</code> <span>with <code>readOnlyHint: true</code> &amp; <code>k8s:read</code> is denied.</span></div>
+          <div class="txt"><strong>GREEN (200):</strong> <code>list_pods</code> / <code>propose_fix</code> <span>with <code>k8s:read</code>; <code>delete_pod</code> only with <code>k8s:write</code>.</span></div>
         </div>
         <div class="bullet-row">
           <div class="num">04</div>
-          <div class="txt"><strong>Least-Privilege Allowed (200):</strong> <code>propose_fix</code> <span>returns dry-run diff + redacted decision record.</span></div>
+          <div class="txt"><strong>Evidence:</strong> <span>Every allow/deny emits a redacted decision record (<code>decision_id</code>, <code>input_hash</code>, <code>policy_path</code>).</span></div>
         </div>
       </div>
-      <div class="slide-foot"><span>Recordings: demo/starling_ex_demo.cast · demo/player.html</span><span class="pagenum">10 / 11</span></div>
+      <div class="slide-foot"><span>demo/DEMO_RUNBOOK.md · demo/starling_ex_demo.cast · demo/player.html</span><span class="pagenum">10 / 11</span></div>
     </div>
   </section>
 

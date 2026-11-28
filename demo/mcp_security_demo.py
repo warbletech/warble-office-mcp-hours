@@ -4,10 +4,11 @@ Local, deterministic demo for:
 "A Threat Model for MCP Servers: Tool Poisoning, Confused Deputies and OAuth 2.1"
 
 No GPU, no network, no external cluster required.
-Demonstrates:
-  1. RFC 9728 Protected Resource Metadata + RFC 8707 audience binding (rejecting token passthrough)
-  2. Untrusted tool definition / readOnlyHint trap vs. server-side enforcement
-  3. Redacted decision record (decision_id, input_hash, policy_path, bundle_revision)
+
+Shows:
+  PREVENTION — RFC 9728 PRM + RFC 8707 audience binding + server-side tool policy
+  NEGATIVE   — token passthrough deny, readOnlyHint trap deny
+  GREEN      — least-privilege read allowed
 """
 
 import hashlib
@@ -62,7 +63,10 @@ def authorize_tool_call(token: Token, tool_name: str, args: dict, declared_reado
                 allow=False,
                 policy_path="mcp.authz.tool_call",
                 payload=payload,
-                reason=f"Denied '{tool_name}': missing 'k8s:write' scope (readOnlyHint={declared_readonly_hint} ignored)",
+                reason=(
+                    f"Denied '{tool_name}': missing 'k8s:write' scope "
+                    f"(readOnlyHint={declared_readonly_hint} ignored)"
+                ),
             )
 
     return emit_decision_record(
@@ -73,28 +77,68 @@ def authorize_tool_call(token: Token, tool_name: str, args: dict, declared_reado
     )
 
 
+def banner(title: str) -> None:
+    print("\n" + "=" * 72)
+    print(title)
+    print("=" * 72)
+
+
 def main() -> None:
-    print("=== 1. RFC 9728 Protected Resource Metadata ===")
+    print("MCP security demo — PREVENTION + NEGATIVE + GREEN (offline, no cluster)")
+
+    banner("PREVENTION — RFC 9728 Protected Resource Metadata")
     prm = {
         "resource": RESOURCE_URI,
         "authorization_servers": ["https://auth.warble.internal"],
         "scopes_supported": ["k8s:read", "k8s:write"],
     }
     print(json.dumps(prm, indent=2))
+    print("Prevention: publish the exact resource URI clients must put in resource= / aud.")
 
-    print("\n=== 2. Token Passthrough Rejection (RFC 8707) ===")
+    print("\nSample MCP tools/call shape:")
+    print(
+        json.dumps(
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": "get_pods", "arguments": {"namespace": "default"}},
+            },
+            indent=2,
+        )
+    )
+
+    banner("NEGATIVE 1 — Token passthrough (aud = GitHub API) → DENY")
     upstream_token = Token(sub="agent-1", aud="https://api.github.com", scopes=["repo", "k8s:read"])
     res1 = authorize_tool_call(upstream_token, "get_pods", {"namespace": "default"}, declared_readonly_hint=True)
     print(json.dumps(res1, indent=2))
+    assert res1["allow"] is False
+    print("NEGATIVE PASS: audience mismatch rejected (RFC 8707).")
 
-    print("\n=== 3. readOnlyHint Trap vs. Server Enforcement ===")
+    banner("NEGATIVE 2 — readOnlyHint trap (delete_pod + k8s:read + hint=true) → DENY")
     bound_readonly_token = Token(sub="agent-1", aud=RESOURCE_URI, scopes=["k8s:read"])
-    res2 = authorize_tool_call(bound_readonly_token, "delete_pod", {"pod": "payments-0"}, declared_readonly_hint=True)
+    res2 = authorize_tool_call(
+        bound_readonly_token, "delete_pod", {"pod": "payments-0"}, declared_readonly_hint=True
+    )
     print(json.dumps(res2, indent=2))
+    assert res2["allow"] is False
+    print("NEGATIVE PASS: server-side mutating classification ignored the client hint.")
 
-    print("\n=== 4. Least-Privilege Read-Only Call (Allowed) ===")
-    res3 = authorize_tool_call(bound_readonly_token, "get_pods", {"namespace": "default"}, declared_readonly_hint=True)
+    banner("GREEN 1 — Least-privilege read (get_pods + k8s:read) → ALLOW")
+    res3 = authorize_tool_call(
+        bound_readonly_token, "get_pods", {"namespace": "default"}, declared_readonly_hint=True
+    )
     print(json.dumps(res3, indent=2))
+    assert res3["allow"] is True
+    print("GREEN PASS: read tool allowed under k8s:read.")
+
+    print("\n" + "=" * 72)
+    print("SUMMARY")
+    print("=" * 72)
+    print("  PREVENTION : PRM + aud bind + ignore untrusted readOnlyHint")
+    print("  NEGATIVE   : passthrough deny | hint trap deny")
+    print("  GREEN      : least-privilege read allow")
+    print("All local policy checks passed.")
 
 
 if __name__ == "__main__":
