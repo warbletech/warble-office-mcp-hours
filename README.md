@@ -2,9 +2,38 @@
 
 Open materials for **Warble Cloud Office Hours** focused on the [Model Context Protocol](https://modelcontextprotocol.io) — including the AAIF Pune Connect threat-model talk, live demos, and the MCP features Warble has delivered and used internally as MCP turns 2.
 
-**Org:** [warbletech](https://github.com/warbletech) · **Channel:** [@Warble-Tech](https://www.youtube.com/@Warble-Tech)  
+**Org:** [warbletech](https://github.com/warbletech) · **Channel:** [TechVox By Warble Engineering](https://www.youtube.com/channel/UCef5S4WvybuD5lpoEOad8PQ)  
 **Office Hours:** Saturdays 7:00–8:00 PM IST · [calendar](https://warblecloud.com/community/office-hours/warble-office-hours.ics) · [Discord](https://discord.gg/kAfR57mVDX)  
 **License:** [Apache-2.0](./LICENSE)
+
+---
+
+## Watch
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://youtu.be/ETqilm6R_hY">
+        <img src="https://img.youtube.com/vi/ETqilm6R_hY/hqdefault.jpg" alt="MCP 2026-07-28: Stateless Protocol, Discover & Threat Model" width="100%" />
+      </a>
+      <br />
+      <a href="https://youtu.be/ETqilm6R_hY"><strong>MCP 2026-07-28 — Stateless Protocol, Discover &amp; Threat Model</strong></a>
+      <br />
+      <sub>1:27 · Spec changelog + tool-boundary threat model</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://youtu.be/bKmnb7i1dwA">
+        <img src="https://img.youtube.com/vi/bKmnb7i1dwA/hqdefault.jpg" alt="MCP Turns 2 — What Warble Shipped" width="100%" />
+      </a>
+      <br />
+      <a href="https://youtu.be/bKmnb7i1dwA"><strong>MCP Turns 2 — What Warble Shipped (Office Hours)</strong></a>
+      <br />
+      <sub>0:49 · Anniversary explainer</sub>
+    </td>
+  </tr>
+</table>
+
+Packages: [`assets/video/mcp-threat-model-youtube.md`](./assets/video/mcp-threat-model-youtube.md) · [`assets/video/youtube.md`](./assets/video/youtube.md)
 
 ---
 
@@ -23,7 +52,7 @@ Open materials for **Warble Cloud Office Hours** focused on the [Model Context P
 | [`assets/demo/`](./assets/demo/) | Offline policy demo, reference server, asciinema casts, player, MP4s |
 | [`assets/demo/DEMO_RUNBOOK.md`](./assets/demo/DEMO_RUNBOOK.md) | Speaker script: sample `tools/call`, PREVENTION, NEGATIVE, GREEN |
 | [`assets/k8s/`](./assets/k8s/) | GKE demo Deployment + Service |
-| [`assets/video/`](./assets/video/) | Anniversary explainer MP4 + YouTube package ([watch](https://youtu.be/bKmnb7i1dwA)) |
+| [`assets/video/`](./assets/video/) | YouTube packages + MP4s — [MCP 2026-07-28](https://youtu.be/ETqilm6R_hY) · [MCP Turns 2](https://youtu.be/bKmnb7i1dwA) |
 
 **Talk:** *A Threat Model for MCP Servers: Tool Poisoning, Confused Deputies and OAuth 2.1*  
 **Speaker:** Avinash Ravindra Patil, Founder & Principal Architect, Warble Cloud  

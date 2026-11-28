@@ -1,8 +1,9 @@
 # YouTube package — MCP turns 2 / Warble Office Hours
 
 **Published:** https://youtu.be/bKmnb7i1dwA  
-**Studio channel:** TechVox By Warble Engineering (`contact@warblecloud.com`) · https://www.youtube.com/@Warble-Tech  
-**Visibility:** Public
+**Studio channel:** TechVox By Warble Engineering (`contact@warblecloud.com`) · https://studio.youtube.com/channel/UCef5S4WvybuD5lpoEOad8PQ · https://www.youtube.com/@Warble-Tech  
+**Visibility:** Public  
+**Published date:** 28 Nov 2026
 
 ## Title
 
