@@ -23,7 +23,7 @@ Open materials for **Warble Cloud Office Hours** focused on the [Model Context P
 | [`assets/demo/`](./assets/demo/) | Offline policy demo, reference server, asciinema casts, player, MP4s |
 | [`assets/demo/DEMO_RUNBOOK.md`](./assets/demo/DEMO_RUNBOOK.md) | Speaker script: sample `tools/call`, PREVENTION, NEGATIVE, GREEN |
 | [`assets/k8s/`](./assets/k8s/) | GKE demo Deployment + Service |
-| [`assets/video/`](./assets/video/) | Anniversary explainer + YouTube Studio paste package |
+| [`assets/video/`](./assets/video/) | Anniversary explainer MP4 + YouTube package ([watch](https://youtu.be/bKmnb7i1dwA)) |
 
 **Talk:** *A Threat Model for MCP Servers: Tool Poisoning, Confused Deputies and OAuth 2.1*  
 **Speaker:** Avinash Ravindra Patil, Founder & Principal Architect, Warble Cloud  

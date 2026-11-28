@@ -1,8 +1,8 @@
 # YouTube package — MCP turns 2 / Warble Office Hours
 
-**Channel:** https://www.youtube.com/@Warble-Tech  
-**Upload:** YouTube Studio → Create → Upload videos  
-**Visibility:** Public (or Unlisted until Office Hours air)
+**Published:** https://youtu.be/bKmnb7i1dwA  
+**Studio channel:** TechVox By Warble Engineering (`contact@warblecloud.com`) · https://www.youtube.com/@Warble-Tech  
+**Visibility:** Public
 
 ## Title
 
