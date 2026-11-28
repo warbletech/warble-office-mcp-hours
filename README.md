@@ -1,85 +1,66 @@
-# A Threat Model for MCP Servers: Tool Poisoning, Confused Deputies and OAuth 2.1
+# Warble Office Hours — MCP Hours
 
-Talk materials, slide deck, live Kubernetes (`GKE`) demo, and recorded asciinema demos for **AAIF Agentic AI Day / AAIF Pune Connect**.
+Open materials for **Warble Cloud Office Hours** focused on the [Model Context Protocol](https://modelcontextprotocol.io) — including the AAIF Pune Connect threat-model talk, live demos, and the MCP features Warble has delivered and used internally as MCP turns 2.
 
-**Speaker:** Avinash Ravindra Patil, Founder & Principal Architect, Warble Cloud  
-**Spec Baseline:** MCP Authorization & Security Considerations (revision `2026-07-28`), RFC 9728, RFC 8707
+**Org:** [warbletech](https://github.com/warbletech) · **Channel:** [@Warble-Tech](https://www.youtube.com/@Warble-Tech)  
+**Office Hours:** Saturdays 7:00–8:00 PM IST · [calendar](https://warblecloud.com/community/office-hours/warble-office-hours.ics) · [Discord](https://discord.gg/kAfR57mVDX)  
+**License:** [Apache-2.0](./LICENSE)
 
 ---
 
-## Repository Contents
+## What’s in this repo
 
 | Path | Purpose |
 |---|---|
-| `PITCH.md` | One-liner, elevator, stage open, and deck story for introducing the talk |
-| `mcp-security-cfp.md` | CFP draft (30-min Technical Talk + 15-min Lightning Cut) |
-| `talk-canvas.md` | Narrative arc, timing, Mermaid architecture diagrams, and 12-slide canvas |
-| `presentation.md` | Marp slide deck source |
-| `presentation.html` | Rendered HTML slide deck (open directly in any browser) |
-| `demo/DEMO_RUNBOOK.md` | Speaker script: sample `tools/call`, PREVENTION, NEGATIVE, GREEN |
-| `demo/mcp_security_demo.py` | Self-contained local Python policy & OAuth 2.1 demo |
-| `demo/starling_ex/server.py` | Reference HTTP/JSON-RPC MCP server (`starling-ex`) |
-| `demo/starling_ex/test_starling_ex.py` | E2E checks: sample call + NEGATIVE (403/401) + GREEN (200) |
-| `demo/starling_ex_demo.cast` | Recorded asciinema v2 cast of `starling-ex` checks |
-| `demo/mcp_security_demo.cast` | Recorded asciinema v2 cast of local policy demo |
-| `demo/player.html` | Browser-based asciinema player for both casts |
-| `k8s/starling-ex-demo.yaml` | Kubernetes Deployment + Service (`starling-ex-demo` namespace) |
+| [`starling-ex/`](./starling-ex/) | Main product code — Kubernetes operator with `/mcp` (Helm tools, Shadow Mode, OPA write gate) |
+| [`assets/PITCH.md`](./assets/PITCH.md) | One-liner, elevator, stage open, and deck story |
+| [`assets/presentation.html`](./assets/presentation.html) | HTML slide deck (open in any browser; `F` for fullscreen) |
+| [`assets/presentation.pdf`](./assets/presentation.pdf) | PDF export of the same deck |
+| [`assets/presentation.md`](./assets/presentation.md) | Marp source |
+| [`assets/mcp-features.md`](./assets/mcp-features.md) | **MCP @ 2 years** — features delivered & used internally |
+| [`assets/talk-canvas.md`](./assets/talk-canvas.md) | Narrative arc, timing, diagrams |
+| [`assets/mcp-security-cfp.md`](./assets/mcp-security-cfp.md) | CFP draft |
+| [`assets/demo/`](./assets/demo/) | Offline policy demo, reference server, asciinema casts, player, MP4s |
+| [`assets/demo/DEMO_RUNBOOK.md`](./assets/demo/DEMO_RUNBOOK.md) | Speaker script: sample `tools/call`, PREVENTION, NEGATIVE, GREEN |
+| [`assets/k8s/`](./assets/k8s/) | GKE demo Deployment + Service |
+| [`assets/video/`](./assets/video/) | Anniversary explainer + YouTube Studio paste package |
+
+**Talk:** *A Threat Model for MCP Servers: Tool Poisoning, Confused Deputies and OAuth 2.1*  
+**Speaker:** Avinash Ravindra Patil, Founder & Principal Architect, Warble Cloud  
+**Spec baseline:** MCP Authorization (`2026-07-28`), RFC 9728, RFC 8707
 
 ---
 
-## 1. Live GKE Environment (`warble-green-device`)
+## Quick start
 
-Deploy `starling-ex` to the `starling-ex-demo` namespace:
-
-```powershell
-kubectl create namespace starling-ex-demo --dry-run=client -o yaml | kubectl apply -f -
-kubectl create configmap starling-ex-code -n starling-ex-demo `
-  --from-file=server.py=demo/starling_ex/server.py `
-  --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f k8s/starling-ex-demo.yaml
-kubectl rollout status deployment/starling-ex -n starling-ex-demo
-```
-
-Port-forward and run the live verification suite:
+### Present the deck
 
 ```powershell
-kubectl port-forward -n starling-ex-demo svc/starling-ex 18080:80
-python demo/starling_ex/test_starling_ex.py
+start assets/presentation.html
+
+npx --yes @marp-team/marp-cli assets/presentation.md -o assets/presentation.html
+npx --yes @marp-team/marp-cli assets/presentation.md --pdf -o assets/presentation.pdf --allow-local-files
 ```
 
----
-
-## 2. Play & Re-record the Demo Casts
-
-Speaker narration and the NEGATIVE / GREEN case matrix live in [`demo/DEMO_RUNBOOK.md`](demo/DEMO_RUNBOOK.md).
-
-### Play in Browser
-Start a local static server from the repo root and open the player:
+### Play recorded demos
 
 ```powershell
-python -m http.server 8000
-# Open http://localhost:8000/demo/player.html
+python -m http.server 8000 --directory .
+# Open http://localhost:8000/assets/demo/player.html
 ```
 
-### Re-record Casts
-```powershell
-python demo/record_starling_ex_cast.py
-python demo/record_cast.py
-```
+Demo MP4s (ready for talk / YouTube):
 
-### Create MP4 demo videos
-Requires Playwright Chromium (one-time) and system `ffmpeg`:
+- `assets/demo/videos/starling_ex_demo.mp4` — primary talk demo
+- `assets/demo/videos/mcp_security_demo.mp4` — offline backup
+
+### Run the local security demo
 
 ```powershell
-pip install playwright
-python -m playwright install chromium
-python demo/cast_to_video.py --cast starling_ex_demo.cast --out demo/videos/starling_ex_demo.mp4
-python demo/cast_to_video.py --cast mcp_security_demo.cast --out demo/videos/mcp_security_demo.mp4 --title "MCP Security Policy Demo (offline)"
+python assets/demo/mcp_security_demo.py
 ```
 
-Outputs:
-- `demo/videos/starling_ex_demo.mp4` — primary talk demo (~18s)
-- `demo/videos/mcp_security_demo.mp4` — offline backup
+Speaker narration and the NEGATIVE / GREEN case matrix: [`assets/demo/DEMO_RUNBOOK.md`](./assets/demo/DEMO_RUNBOOK.md).
 
 ### Case map (what the cast shows)
 
@@ -92,18 +73,58 @@ Outputs:
 | GREEN | `list_pods` / `propose_fix` + `k8s:read` | **200** |
 | GREEN | `delete_pod` + `k8s:write` | **200** |
 
----
+### Create MP4 demo videos
 
-## 3. Build & Present the Slide Deck
-
-The deck uses [Marp](https://marp.app/):
+Requires Playwright Chromium (one-time) and system `ffmpeg`:
 
 ```powershell
-# Render standalone HTML slides
-npx --yes @marp-team/marp-cli presentation.md -o presentation.html
-
-# Optional: export PDF (requires Chrome/Edge)
-npx --yes @marp-team/marp-cli presentation.md --pdf -o presentation.pdf
+pip install playwright
+python -m playwright install chromium
+python assets/demo/cast_to_video.py --cast starling_ex_demo.cast --out assets/demo/videos/starling_ex_demo.mp4
+python assets/demo/cast_to_video.py --cast mcp_security_demo.cast --out assets/demo/videos/mcp_security_demo.mp4 --title "MCP Security Policy Demo (offline)"
 ```
 
-Open `presentation.html` in a browser and press `F` for fullscreen presenter mode.
+### Deploy the reference MCP server to GKE
+
+```powershell
+kubectl create namespace starling-ex-demo --dry-run=client -o yaml | kubectl apply -f -
+kubectl create configmap starling-ex-code -n starling-ex-demo `
+  --from-file=server.py=assets/demo/starling_ex/server.py `
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f assets/k8s/starling-ex-demo.yaml
+kubectl rollout status deployment/starling-ex -n starling-ex-demo
+kubectl port-forward -n starling-ex-demo svc/starling-ex 18080:80
+python assets/demo/starling_ex/test_starling_ex.py
+```
+
+### Install Starling EX (Helm)
+
+See [`starling-ex/README.md`](./starling-ex/README.md) for the operator chart, MCP enablement, and docs.
+
+---
+
+## MCP @ 2 years — highlights
+
+Full list: [`assets/mcp-features.md`](./assets/mcp-features.md)
+
+- Starling EX `/mcp` on Streamable HTTP with protocol `2026-07-28`
+- Shadow Mode + fail-closed OPA write gate (shared contract with `warble-policy-engine`)
+- Helm read tools + gated `patch_deployment_image`
+- Redacted audit + OTel tracing
+- Public Warble Army MCP surface: Starling, Heron Ops, ShrikeOps
+
+---
+
+## Contributing
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md). Security reports: [`SECURITY.md`](./SECURITY.md). Conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
+
+Community governance and Office Hours notes also live in [`warbletech/community`](https://github.com/warbletech/community).
+
+---
+
+## Related
+
+- [warbleoss.org](https://github.com/warbletech/warbleoss.org) — open-source home for the flock
+- [warble-army](https://github.com/warbletech/warble-army) — Kubernetes agents + MCP umbrella
+- [starling](https://github.com/warbletech/starling) — MCP server for Kubernetes ops

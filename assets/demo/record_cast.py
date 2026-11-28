@@ -9,7 +9,7 @@ from pathlib import Path
 
 DEMO_DIR = Path(__file__).resolve().parent
 CAST_PATH = DEMO_DIR / "mcp_security_demo.cast"
-CMD = "python demo/mcp_security_demo.py"
+CMD = "python assets/demo/mcp_security_demo.py"
 
 
 def main() -> None:

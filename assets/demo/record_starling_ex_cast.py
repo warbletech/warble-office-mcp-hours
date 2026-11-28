@@ -10,7 +10,7 @@ from pathlib import Path
 
 DEMO_DIR = Path(__file__).resolve().parent
 CAST_PATH = DEMO_DIR / "starling_ex_demo.cast"
-CMD = "python demo/starling_ex/test_starling_ex.py"
+CMD = "python assets/demo/starling_ex/test_starling_ex.py"
 
 
 def main() -> None:

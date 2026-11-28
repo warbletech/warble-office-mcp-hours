@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 TEMPLATE_PATH = Path(r"C:\Users\avinash\projects\warble-marketing\design-system\templates\ppt-template.html")
-OUT_PATH = Path(r"C:\Users\avinash\Downloads\mcp_pune\presentation.html")
+OUT_PATH = Path(r"C:\\Users\\avinash\\Downloads\\mcp_pune\\assets\\presentation.html")
 
 
 def extract_logo_src() -> str:

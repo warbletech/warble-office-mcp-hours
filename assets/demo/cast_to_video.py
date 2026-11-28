@@ -3,7 +3,7 @@
 
 Usage:
   python demo/cast_to_video.py
-  python demo/cast_to_video.py --cast starling_ex_demo.cast --out demo/videos/starling_ex_demo.mp4
+  python demo/cast_to_video.py --cast starling_ex_demo.cast --out assets/demo/videos/starling_ex_demo.mp4
 """
 
 from __future__ import annotations

@@ -112,7 +112,7 @@ Every authorization decision emits a structured, redacted audit record:
 
 ## 10. Demo: `starling-ex` & Offline Recordings
 
-Recorded asciinema casts: `demo/starling_ex_demo.cast` (HTTP + JSON-RPC) & `demo/mcp_security_demo.cast` (local policy):
+Recorded asciinema casts: `assets/demo/starling_ex_demo.cast` (HTTP + JSON-RPC) & `assets/demo/mcp_security_demo.cast` (local policy):
 
 1. `GET /.well-known/oauth-protected-resource` $\rightarrow$ RFC 9728 metadata
 2. `POST /mcp` with upstream `aud` $\rightarrow$ **403** Token passthrough rejected

@@ -71,7 +71,7 @@ sequenceDiagram
 ---
 
 ## 4. Optional Offline Demo Tie-In
-If you want a 2-minute terminal visual (or backup recording) without needing a live cluster or GPU, run the local script in `demo/mcp_security_demo.py` to show:
+If you want a 2-minute terminal visual (or backup recording) without needing a live cluster or GPU, run the local script in `assets/demo/mcp_security_demo.py` to show:
 1. Token audience (`RFC 8707`) validation & token-passthrough rejection.
 2. `readOnlyHint: true` vs. actual server-side policy enforcement.
 3. Redacted decision record output.
