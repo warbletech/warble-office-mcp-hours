@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Security &amp; starling-ex Demo Player</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3.8.2/dist/bundle/asciinema-player.css" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    p { color: #94a3b8; margin-top: 0; }
+    .tabs { display: flex; gap: 0.75rem; margin: 1.25rem 0; }
+    button {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.active { background: #2563eb; border-color: #3b82f6; }
+    #player { margin-top: 1rem; border-radius: 8px; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>A Threat Model for MCP Servers — Demo Recordings</h1>
+    <p>Serve this folder with <code>python -m http.server 8000</code> and open <code>http://localhost:8000/demo/player.html</code>.</p>
+    <div class="tabs">
+      <button id="btn-starling" class="active" onclick="loadCast('starling_ex_demo.cast', 'btn-starling')">starling-ex HTTP/JSON-RPC Demo</button>
+      <button id="btn-local" onclick="loadCast('mcp_security_demo.cast', 'btn-local')">Local Policy Engine Demo</button>
+    </div>
+    <div id="player"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/asciinema-player@3.8.2/dist/bundle/asciinema-player.min.js"></script>
+  <script>
+    let current = null;
+    function loadCast(file, btnId) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById(btnId).classList.add('active');
+      const el = document.getElementById('player');
+      el.innerHTML = '';
+      current = AsciinemaPlayer.create(file, el, {
+        autoPlay: true,
+        fit: 'width',
+        theme: 'monokai'
+      });
+    }
+    loadCast('starling_ex_demo.cast', 'btn-starling');
+  </script>
+</body>
+</html>
