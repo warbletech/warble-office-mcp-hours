@@ -1,6 +1,6 @@
 # Warble Office Hours — MCP Hours
 
-Open materials for **Warble Cloud Office Hours** focused on the [Model Context Protocol](https://modelcontextprotocol.io) — including the AAIF Pune Connect threat-model talk, live demos, and the MCP features Warble has delivered and used internally as MCP turns 2.
+Open materials for **Warble Cloud Office Hours** focused on the [Model Context Protocol](https://modelcontextprotocol.io) — including threat-model talk, live demos, and the MCP features Warble has delivered and used internally as MCP turns 2.
 
 **Org:** [warbletech](https://github.com/warbletech) · **Channel:** [TechVox By Warble Engineering](https://www.youtube.com/channel/UCef5S4WvybuD5lpoEOad8PQ)  
 **Office Hours:** Saturdays 7:00–8:00 PM IST · [calendar](https://warblecloud.com/community/office-hours/warble-office-hours.ics) · [Discord](https://discord.gg/kAfR57mVDX)  
